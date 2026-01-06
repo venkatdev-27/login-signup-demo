@@ -2,10 +2,11 @@ import React, { useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import { Provider, useDispatch } from "react-redux";
 import { legacy_createStore as createStore, combineReducers } from "redux";
-import axios from "axios";
 
 import App from "./App";
 import "./index.css";
+import API from "./api";
+
 
 const authInitialState = {
   user: null,
@@ -51,25 +52,25 @@ export const logout = () => ({
 const AutoLogin = ({ children }) => {
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) return;
+ useEffect(() => {
+  const token = localStorage.getItem("token");
+  if (!token) return;
 
-    axios
-      .get("http://localhost:5000/api/auth/profile", {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      .then((res) => {
-        dispatch(setUser(res.data));
-      })
-      .catch(() => {
-        localStorage.removeItem("token");
-      });
-  }, [dispatch]);
+  API.get("/auth/profile", {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+    .then((res) => {
+      dispatch(setUser(res.data));
+    })
+    .catch(() => {
+      localStorage.removeItem("token");
+    });
+}, [dispatch]);
 
   return children;
 };
-
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(
