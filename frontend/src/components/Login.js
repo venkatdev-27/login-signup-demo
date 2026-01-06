@@ -55,7 +55,7 @@ function Login() {
         </button>
 
         <p className="text-center mt-4">
-          Don’t have an account? <Link to="/signup">Signup</Link>
+          Don’t have an account? <Link to="/signup" className="text-blue-600">Signup</Link>
         </p>
       </form>
     </div>

@@ -67,7 +67,7 @@ function Signup() {
         </button>
 
         <p className="text-center mt-4">
-          Already have an account? <Link to="/">Login</Link>
+          Already have an account? <Link to="/" className="text-blue-600">Login</Link>
         </p>
       </form>
     </div>
