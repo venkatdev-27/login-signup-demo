@@ -47,7 +47,7 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-blue-500 to-purple-600">
+    <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-blue-400 to-blue-600">
       <form
         className="w-96 bg-white p-8 rounded-lg shadow-xl"
         onSubmit={handleSubmit}
@@ -57,21 +57,21 @@ function Login() {
         </h2>
 
         <label htmlFor="email" className="block text-gray-700 text-sm font-bold mb-2">Email</label>
-        <input id="email" type="email" name="email" value={form.email} onChange={handleChange} required className="w-full p-3 mb-4 border rounded" />
+        <input id="email" type="email" name="email" placeholder="Enter your email address" value={form.email} onChange={handleChange} required className="w-full p-3 mb-4 border-2 border-gray-400 rounded focus:border-gray-600 transition duration-200" />
 
         <label htmlFor="password" className="block text-gray-700 text-sm font-bold mb-2">Password</label>
-        <input id="password" type="password" name="password" value={form.password} onChange={handleChange} required className="w-full p-3 mb-4 border rounded"/>
+        <input id="password" type="password" name="password" placeholder="Enter your password" value={form.password} onChange={handleChange} required className="w-full p-3 mb-4 border-2 border-gray-400 rounded focus:border-gray-600 transition duration-200"/>
 
         {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
 
-        <button  type="submit" disabled={loading}  className="w-full p-3 bg-blue-500 text-white rounded"
+        <button  type="submit" disabled={loading}  className="w-full p-3 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
 
         <p className="text-center mt-4 text-sm">
           Don’t have an account?{" "}
-          <Link to="/signup" className="text-blue-500 font-bold">
+          <Link to="/signup" className="text-blue-600 font-bold hover:text-blue-800 transition duration-200">
             Signup
           </Link>
         </p>
